@@ -51,7 +51,11 @@
     "createAccount": "ಖಾತೆ ರಚಿಸಿ",
     "noAccount": "ಹೊಸ ನಾಗರಿಕರೇ?",
     "haveAccount": "ಈಗಾಗಲೇ ನೋಂದಾಯಿಸಿದ್ದೀರಾ?",
-    "demoCreds": "ಡೆಮೊ ಲಾಗಿನ್ ವಿವರಗಳು"
+    "continueWithGoogle": "Google ನೊಂದಿಗೆ ಮುಂದುವರಿಸಿ",
+    "orDivider": "ಅಥವಾ",
+    "googleNotConfigured": "Google ಸೈನ್-ಇನ್ ಇನ್ನೂ ಕಾನ್ಫಿಗರ್ ಆಗಿಲ್ಲ. ಸರ್ವರ್‌ನಲ್ಲಿ GOOGLE_CLIENT_ID ಹೊಂದಿಸಿ.",
+    "showPassword": "ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ",
+    "hidePassword": "ಪಾಸ್‌ವರ್ಡ್ ಮರೆಮಾಡಿ"
   },
   "report": {
     "title": "ಸಮಸ್ಯೆ ವರದಿ ಮಾಡಿ",
@@ -122,6 +126,7 @@
     "filterStatus": "ಸ್ಥಿತಿಯ ಮೂಲಕ ಫಿಲ್ಟರ್",
     "filterPriority": "ಆದ್ಯತೆಯ ಮೂಲಕ ಫಿಲ್ಟರ್",
     "filterDepartment": "ಇಲಾಖೆಯ ಮೂಲಕ ಫಿಲ್ಟರ್",
+    "searchTicket": "ಟಿಕೆಟ್ ಐಡಿ ಹುಡುಕಿ (ಉದಾ. TKT-2026-000001)...",
     "all": "ಎಲ್ಲಾ",
     "updateStatus": "ಸ್ಥಿತಿಯನ್ನು ನವೀಕರಿಸಿ",
     "remarkOptional": "ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)",

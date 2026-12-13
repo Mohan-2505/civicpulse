@@ -51,7 +51,11 @@
     "createAccount": "खाता बनाएं",
     "noAccount": "नए नागरिक?",
     "haveAccount": "पहले से पंजीकृत हैं?",
-    "demoCreds": "डेमो लॉगिन विवरण"
+    "continueWithGoogle": "Google के साथ जारी रखें",
+    "orDivider": "या",
+    "googleNotConfigured": "Google साइन-इन अभी कॉन्फ़िगर नहीं है। सर्वर में GOOGLE_CLIENT_ID सेट करें।",
+    "showPassword": "पासवर्ड दिखाएं",
+    "hidePassword": "पासवर्ड छिपाएं"
   },
   "report": {
     "title": "समस्या दर्ज करें",
@@ -122,6 +126,7 @@
     "filterStatus": "स्थिति से फ़िल्टर करें",
     "filterPriority": "प्राथमिकता से फ़िल्टर करें",
     "filterDepartment": "विभाग से फ़िल्टर करें",
+    "searchTicket": "टिकट आईडी खोजें (जैसे TKT-2026-000001)...",
     "all": "सभी",
     "updateStatus": "स्थिति अपडेट करें",
     "remarkOptional": "टिप्पणी (वैकल्पिक)",

@@ -1,11 +1,92 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
+const crypto = require("crypto");
 const { getDb } = require("../db");
 const { isMongoEnabled } = require("../mongo");
 const User = require("../models/User");
 const { requireAuth, signToken } = require("../middleware/auth");
 
 const router = express.Router();
+
+router.get("/google-config", (_req, res) => {
+  res.json({ clientId: process.env.GOOGLE_CLIENT_ID || "" });
+});
+
+router.post("/google", async (req, res, next) => {
+  try {
+    const idToken = String(req.body.idToken || "").trim();
+    if (!idToken) {
+      return res.status(400).json({ error: "Google idToken is required." });
+    }
+
+    const expectedClientId = (process.env.GOOGLE_CLIENT_ID || "").trim();
+    const verifyRes = await fetch(
+      `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`
+    );
+    if (!verifyRes.ok) {
+      return res.status(401).json({ error: "Invalid Google token." });
+    }
+    const payload = await verifyRes.json();
+    if (expectedClientId && payload.aud !== expectedClientId) {
+      return res.status(401).json({ error: "Google token audience mismatch." });
+    }
+    if (!payload.email || payload.email_verified === "false") {
+      return res.status(401).json({ error: "Verified Google email is required." });
+    }
+
+    const email = String(payload.email).trim().toLowerCase();
+    const name = String(payload.name || email.split("@")[0]).trim();
+    const randomPass = await bcrypt.hash(crypto.randomBytes(24).toString("hex"), 10);
+
+    if (isMongoEnabled()) {
+      let user = await User.findOne({ email });
+      if (!user) {
+        user = await User.create({
+          name,
+          email,
+          password: randomPass,
+          role: "citizen",
+          department: null,
+        });
+      }
+      if (user.role !== "citizen") {
+        return res.status(403).json({
+          error: "Google Sign-In is only available for citizen accounts.",
+        });
+      }
+      const safeUser = user.toJSON();
+      return res.json({ token: signToken(safeUser), user: safeUser });
+    }
+
+    const db = await getDb();
+    let user = await db.get("SELECT * FROM users WHERE email = ?", [email]);
+    if (!user) {
+      const now = new Date().toISOString();
+      const result = await db.run(
+        `INSERT INTO users (name, email, password, role, department, createdAt)
+         VALUES (?, ?, ?, 'citizen', NULL, ?)`,
+        [name, email, randomPass, now]
+      );
+      user = await db.get("SELECT * FROM users WHERE id = ?", [result.lastID]);
+    }
+    if (user.role !== "citizen") {
+      return res.status(403).json({
+        error: "Google Sign-In is only available for citizen accounts.",
+      });
+    }
+    const safeUser = {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      department: user.department,
+      createdAt: user.createdAt,
+    };
+    return res.json({ token: signToken(safeUser), user: safeUser });
+  } catch (err) {
+    return next(err);
+  }
+});
 
 router.post("/register", async (req, res, next) => {
   try {

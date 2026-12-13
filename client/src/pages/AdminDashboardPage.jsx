@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { Search } from "lucide-react";
 import { apiRequest } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import { SlaCountdown } from "../components/SlaCountdown";
@@ -20,6 +21,7 @@ export function AdminDashboardPage() {
   const [statusFilter, setStatusFilter] = useState("");
   const [priorityFilter, setPriorityFilter] = useState("");
   const [deptFilter, setDeptFilter] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
   const [slaMsg, setSlaMsg] = useState("");
 
   async function loadAll() {
@@ -27,6 +29,7 @@ export function AdminDashboardPage() {
     if (statusFilter) params.set("status", statusFilter);
     if (priorityFilter) params.set("priority", priorityFilter);
     if (isSuper && deptFilter) params.set("department", deptFilter);
+    if (searchQuery.trim()) params.set("q", searchQuery.trim());
 
     const [statsRes, listRes] = await Promise.all([
       apiRequest("/api/complaints/admin/stats"),
@@ -43,8 +46,11 @@ export function AdminDashboardPage() {
   }
 
   useEffect(() => {
-    loadAll().catch(() => {});
-  }, [statusFilter, priorityFilter, deptFilter]);
+    const timer = setTimeout(() => {
+      loadAll().catch(() => {});
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [statusFilter, priorityFilter, deptFilter, searchQuery]);
 
   async function handleSlaSave(category, hours) {
     setSlaMsg("");
@@ -177,6 +183,16 @@ export function AdminDashboardPage() {
       {/* Filters & Complaints Table */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
         <div className="flex flex-wrap gap-3">
+          <div className="relative flex-1 min-w-[220px]">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={t("admin.searchTicket")}
+              className="w-full border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-xs font-medium bg-white focus:outline-none focus:ring-2 focus:ring-[#1E40AF]/20 focus:border-[#1E40AF]"
+            />
+          </div>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}

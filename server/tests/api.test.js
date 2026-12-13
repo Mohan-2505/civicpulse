@@ -137,11 +137,18 @@ test("Full flow: Citizen reports Electricity issue -> only Electricity admin see
   });
   const { token: elecToken } = await elecLogin.json();
 
-  const elecList = await fetch(`${baseUrl}/api/complaints/admin/list`, {
+  const elecList = await fetch(`${baseUrl}/api/complaints/admin/list?q=${encodeURIComponent(complaint.ticketId)}`, {
     headers: { Authorization: `Bearer ${elecToken}` },
   });
   const elecData = await elecList.json();
   assert.equal(elecData.complaints.length, 1);
+
+  // Water admin searching for Electricity ticketId still gets 0 results (branch isolation)
+  const waterSearch = await fetch(`${baseUrl}/api/complaints/admin/list?q=${encodeURIComponent(complaint.ticketId)}`, {
+    headers: { Authorization: `Bearer ${waterToken}` },
+  });
+  const waterSearchData = await waterSearch.json();
+  assert.equal(waterSearchData.complaints.length, 0);
 
   const resolveForm = new FormData();
   resolveForm.append("status", "Resolved");

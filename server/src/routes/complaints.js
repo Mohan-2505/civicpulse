@@ -250,6 +250,7 @@ router.get(
       const status = String(req.query.status || "").trim();
       const priority = String(req.query.priority || "").trim();
       const deptParam = String(req.query.department || "").trim();
+      const q = String(req.query.q || "").trim();
 
       if (isMongoEnabled()) {
         const filter = {};
@@ -257,6 +258,13 @@ router.get(
         else if (deptParam) filter.department = deptParam;
         if (status && STATUSES.includes(status)) filter.status = status;
         if (priority && PRIORITIES.includes(priority)) filter.priority = priority;
+        if (q) {
+          const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          filter.$or = [
+            { ticketId: { $regex: escaped, $options: "i" } },
+            { title: { $regex: escaped, $options: "i" } },
+          ];
+        }
 
         const docs = await Complaint.find(filter)
           .populate("createdBy", "name email")
@@ -289,6 +297,10 @@ router.get(
       if (priority && PRIORITIES.includes(priority)) {
         sql += " AND c.priority = ?";
         params.push(priority);
+      }
+      if (q) {
+        sql += " AND (UPPER(c.ticketId) LIKE UPPER(?) OR UPPER(c.title) LIKE UPPER(?))";
+        params.push(`%${q}%`, `%${q}%`);
       }
 
       sql += " ORDER BY c.id DESC";

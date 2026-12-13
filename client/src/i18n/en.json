@@ -51,7 +51,11 @@
     "createAccount": "Create Account",
     "noAccount": "New citizen?",
     "haveAccount": "Already registered?",
-    "demoCreds": "Demo Credentials"
+    "continueWithGoogle": "Continue with Google",
+    "orDivider": "or",
+    "googleNotConfigured": "Google Sign-In is not configured yet. Set GOOGLE_CLIENT_ID in your server environment variables.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "report": {
     "title": "Report an Issue",
@@ -122,6 +126,7 @@
     "filterStatus": "Filter by Status",
     "filterPriority": "Filter by Priority",
     "filterDepartment": "Filter by Department",
+    "searchTicket": "Search Ticket ID (e.g. TKT-2026-000001)...",
     "all": "All",
     "updateStatus": "Update Status",
     "remarkOptional": "Remark (optional)",
