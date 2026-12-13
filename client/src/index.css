@@ -1,0 +1,15 @@
+@import "leaflet/dist/leaflet.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes pulseLine {
+  0% { stroke-dashoffset: 120; opacity: 0.4; }
+  50% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: -120; opacity: 0.4; }
+}
+
+.pulse-animate {
+  stroke-dasharray: 120;
+  animation: pulseLine 1.8s ease-in-out infinite;
+}
