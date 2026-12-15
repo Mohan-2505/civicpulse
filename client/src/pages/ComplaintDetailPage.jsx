@@ -21,6 +21,9 @@ export function ComplaintDetailPage() {
   const [remark, setRemark] = useState("");
   const [afterPhoto, setAfterPhoto] = useState(null);
   const [updating, setUpdating] = useState(false);
+  const [imgBroken, setImgBroken] = useState(false);
+  const [afterImgBroken, setAfterImgBroken] = useState(false);
+  const [zoomSrc, setZoomSrc] = useState("");
 
   async function loadDetail() {
     setLoading(true);
@@ -198,11 +201,19 @@ export function ComplaintDetailPage() {
               <h3 className="text-xs font-bold text-slate-700 mb-2">
                 {t("complaints.photoEvidence")}
               </h3>
-              <img
-                src={complaint.imageUrl}
-                alt="Citizen evidence"
-                className="w-full max-h-64 object-cover rounded-xl border border-slate-200"
-              />
+              {imgBroken ? (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-800">
+                  Photo file unavailable (uploaded before persistent database storage was enabled). New uploads are saved permanently.
+                </div>
+              ) : (
+                <img
+                  src={complaint.imageUrl}
+                  alt="Citizen evidence"
+                  onError={() => setImgBroken(true)}
+                  onClick={() => setZoomSrc(complaint.imageUrl)}
+                  className="w-full max-h-64 object-cover rounded-xl border border-slate-200 cursor-zoom-in hover:opacity-95 transition"
+                />
+              )}
             </div>
           )}
           {complaint.afterImageUrl && (
@@ -210,14 +221,35 @@ export function ComplaintDetailPage() {
               <h3 className="text-xs font-bold text-emerald-700 mb-2">
                 {t("complaints.afterPhoto")}
               </h3>
-              <img
-                src={complaint.afterImageUrl}
-                alt="After resolution"
-                className="w-full max-h-64 object-cover rounded-xl border border-emerald-200"
-              />
+              {afterImgBroken ? (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-800">
+                  Resolution photo unavailable.
+                </div>
+              ) : (
+                <img
+                  src={complaint.afterImageUrl}
+                  alt="After resolution"
+                  onError={() => setAfterImgBroken(true)}
+                  onClick={() => setZoomSrc(complaint.afterImageUrl)}
+                  className="w-full max-h-64 object-cover rounded-xl border border-emerald-200 cursor-zoom-in hover:opacity-95 transition"
+                />
+              )}
             </div>
           )}
         </div>
+
+        {zoomSrc && (
+          <div
+            onClick={() => setZoomSrc("")}
+            className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 cursor-zoom-out"
+          >
+            <img
+              src={zoomSrc}
+              alt="Full size preview"
+              className="max-w-full max-h-[90vh] rounded-xl shadow-2xl"
+            />
+          </div>
+        )}
       </div>
 
       {/* Admin Status Update Panel */}
