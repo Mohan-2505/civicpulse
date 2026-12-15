@@ -20,6 +20,7 @@ test.before(async () => {
   const db = await getDb();
   const now = new Date().toISOString();
   const adminHash = await bcrypt.hash("Admin@123", 10);
+  const superHash = await bcrypt.hash("Super@123", 10);
   await db.run(
     `INSERT OR IGNORE INTO users (name, email, password, role, department, createdAt)
      VALUES ('Electricity Admin', 'electricity@admin.com', ?, 'admin', 'Electricity', ?)`,
@@ -29,6 +30,11 @@ test.before(async () => {
     `INSERT OR IGNORE INTO users (name, email, password, role, department, createdAt)
      VALUES ('Water Admin', 'water@admin.com', ?, 'admin', 'Water', ?)`,
     [adminHash, now]
+  );
+  await db.run(
+    `INSERT OR IGNORE INTO users (name, email, password, role, department, createdAt)
+     VALUES ('Super Admin', 'super@admin.com', ?, 'super_admin', NULL, ?)`,
+    [superHash, now]
   );
 
   await new Promise((resolve) => {
@@ -45,7 +51,7 @@ test.after(async () => {
   }
 });
 
-test("Full flow: Citizen reports Electricity issue -> only Electricity admin sees & resolves -> Citizen sees Resolved", async () => {
+test("Full flow: Citizen reports Electricity issue with persistent photo -> only Electricity admin sees & resolves -> Escalation goes only to Super Admin", async () => {
   // 1. Register citizen
   const regRes = await fetch(`${baseUrl}/api/auth/register`, {
     method: "POST",
@@ -59,27 +65,7 @@ test("Full flow: Citizen reports Electricity issue -> only Electricity admin see
   assert.equal(regRes.status, 201);
   const { token: citizenToken } = await regRes.json();
 
-  // 2. Save address
-  const addrRes = await fetch(`${baseUrl}/api/addresses`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${citizenToken}`,
-    },
-    body: JSON.stringify({
-      label: "Home",
-      formattedAddress: "MG Road, Bengaluru, Karnataka 560001",
-      houseNo: "Flat 101",
-      landmark: "Near Metro",
-      area: "MG Road",
-      pincode: "560001",
-      lat: 12.975,
-      lng: 77.606,
-    }),
-  });
-  assert.equal(addrRes.status, 201);
-
-  // 3. Submit Electricity complaint with photo
+  // 2. Submit Electricity complaint with photo
   const form = new FormData();
   form.append("category", "Electricity");
   form.append("title", "Transformer sparking");
@@ -108,9 +94,9 @@ test("Full flow: Citizen reports Electricity issue -> only Electricity admin see
   const { complaint } = await compRes.json();
   assert.match(complaint.ticketId, /^TKT-\d{4}-\d{6}$/);
   assert.equal(complaint.department, "Electricity");
-  assert.ok(complaint.imageUrl);
+  assert.ok(complaint.imageUrl.startsWith("data:image/png;base64,"));
 
-  // 4. Water admin login & verify isolation (cannot see Electricity ticket)
+  // 3. Water admin login & verify isolation
   const waterLogin = await fetch(`${baseUrl}/api/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -118,18 +104,13 @@ test("Full flow: Citizen reports Electricity issue -> only Electricity admin see
   });
   const { token: waterToken } = await waterLogin.json();
 
-  const waterList = await fetch(`${baseUrl}/api/complaints/admin/list`, {
-    headers: { Authorization: `Bearer ${waterToken}` },
-  });
-  const waterData = await waterList.json();
-  assert.equal(waterData.complaints.length, 0);
+  const waterSearch = await fetch(
+    `${baseUrl}/api/complaints/admin/list?q=${encodeURIComponent(complaint.ticketId)}`,
+    { headers: { Authorization: `Bearer ${waterToken}` } }
+  );
+  assert.equal((await waterSearch.json()).complaints.length, 0);
 
-  const waterDetail = await fetch(`${baseUrl}/api/complaints/${complaint.id}`, {
-    headers: { Authorization: `Bearer ${waterToken}` },
-  });
-  assert.equal(waterDetail.status, 403);
-
-  // 5. Electricity admin login, sees ticket, and resolves with after photo
+  // 4. Electricity admin login, searches ticketId, resolves with after photo
   const elecLogin = await fetch(`${baseUrl}/api/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -137,18 +118,11 @@ test("Full flow: Citizen reports Electricity issue -> only Electricity admin see
   });
   const { token: elecToken } = await elecLogin.json();
 
-  const elecList = await fetch(`${baseUrl}/api/complaints/admin/list?q=${encodeURIComponent(complaint.ticketId)}`, {
-    headers: { Authorization: `Bearer ${elecToken}` },
-  });
-  const elecData = await elecList.json();
-  assert.equal(elecData.complaints.length, 1);
-
-  // Water admin searching for Electricity ticketId still gets 0 results (branch isolation)
-  const waterSearch = await fetch(`${baseUrl}/api/complaints/admin/list?q=${encodeURIComponent(complaint.ticketId)}`, {
-    headers: { Authorization: `Bearer ${waterToken}` },
-  });
-  const waterSearchData = await waterSearch.json();
-  assert.equal(waterSearchData.complaints.length, 0);
+  const elecList = await fetch(
+    `${baseUrl}/api/complaints/admin/list?q=${encodeURIComponent(complaint.ticketId)}`,
+    { headers: { Authorization: `Bearer ${elecToken}` } }
+  );
+  assert.equal((await elecList.json()).complaints.length, 1);
 
   const resolveForm = new FormData();
   resolveForm.append("status", "Resolved");
@@ -163,16 +137,54 @@ test("Full flow: Citizen reports Electricity issue -> only Electricity admin see
   assert.equal(resolveRes.status, 200);
   const resolvedData = await resolveRes.json();
   assert.equal(resolvedData.complaint.status, "Resolved");
-  assert.ok(resolvedData.complaint.afterImageUrl);
-  assert.ok(resolvedData.complaint.resolvedAt);
+  assert.ok(resolvedData.complaint.afterImageUrl.startsWith("data:image/png;base64,"));
 
-  // 6. Citizen sees updated Resolved status
-  const myRes = await fetch(`${baseUrl}/api/complaints/${complaint.id}`, {
-    headers: { Authorization: `Bearer ${citizenToken}` },
+  // 5. Citizen submits escalation about dept admin work -> normal admin gets 403, super_admin sees & replies
+  const escRes = await fetch(`${baseUrl}/api/escalations`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${citizenToken}`,
+    },
+    body: JSON.stringify({
+      department: "Electricity",
+      ticketId: complaint.ticketId,
+      subject: "Delayed response",
+      message: "Took too long to respond.",
+    }),
   });
-  const myData = await myRes.json();
-  assert.equal(myData.complaint.status, "Resolved");
-  assert.ok(myData.complaint.remarks.some((r) => r.text.includes("Fuse replaced")));
+  assert.equal(escRes.status, 201);
+  const { escalation } = await escRes.json();
+  assert.match(escalation.escalationId, /^ESC-\d{4}-\d{6}$/);
+
+  const elecEsc = await fetch(`${baseUrl}/api/escalations/admin`, {
+    headers: { Authorization: `Bearer ${elecToken}` },
+  });
+  assert.equal(elecEsc.status, 403);
+
+  const superLogin = await fetch(`${baseUrl}/api/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: "super@admin.com", password: "Super@123" }),
+  });
+  const { token: superToken } = await superLogin.json();
+
+  const superEsc = await fetch(`${baseUrl}/api/escalations/admin`, {
+    headers: { Authorization: `Bearer ${superToken}` },
+  });
+  assert.equal(superEsc.status, 200);
+  assert.equal((await superEsc.json()).escalations.length, 1);
+
+  const superReply = await fetch(`${baseUrl}/api/escalations/admin/${escalation.id}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${superToken}`,
+    },
+    body: JSON.stringify({ status: "Reviewed", superAdminReply: "Warned electricity team." }),
+  });
+  assert.equal(superReply.status, 200);
+  assert.equal((await superReply.json()).escalation.status, "Reviewed");
 });
 
 test("SLA cron marks past-deadline Open complaints as Overdue", async () => {

@@ -10,6 +10,7 @@ import { ReportIssuePage } from "./pages/ReportIssuePage";
 import { MyComplaintsPage } from "./pages/MyComplaintsPage";
 import { ComplaintDetailPage } from "./pages/ComplaintDetailPage";
 import { AdminDashboardPage } from "./pages/AdminDashboardPage";
+import { EscalatePage } from "./pages/EscalatePage";
 
 function ProtectedRoute({ roles, children }) {
   const { user, loading } = useAuth();
@@ -45,6 +46,14 @@ function AppRoutes() {
             element={
               <ProtectedRoute roles={["citizen"]}>
                 <MyComplaintsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/escalate"
+            element={
+              <ProtectedRoute roles={["citizen"]}>
+                <EscalatePage />
               </ProtectedRoute>
             }
           />

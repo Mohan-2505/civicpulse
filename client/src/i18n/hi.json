@@ -6,6 +6,7 @@
     "home": "होम",
     "reportIssue": "समस्या दर्ज करें",
     "myComplaints": "मेरी शिकायतें",
+    "escalateAdmin": "एडमिन शिकायत बॉक्स",
     "adminDashboard": "विभाग डैशबोर्ड",
     "superAdmin": "सुपर एडमिन",
     "citizenLogin": "नागरिक लॉगिन",
@@ -132,6 +133,25 @@
     "remarkOptional": "टिप्पणी (वैकल्पिक)",
     "uploadAfterPhoto": "समाधान फोटो (वैकल्पिक)",
     "saveUpdate": "अपडेट सहेजें",
-    "slaConfig": "SLA कॉन्फ़िगरेशन (घंटे)"
+    "slaConfig": "SLA कॉन्फ़िगरेशन (घंटे)",
+    "workAudit": "विभाग एडमिन कार्य ऑडिट",
+    "beforePhoto": "पहले",
+    "afterPhoto": "बाद में",
+    "latestRemark": "नवीनतम टिप्पणी",
+    "escalationsTitle": "विभाग एडमिन के विरुद्ध नागरिक शिकायतें",
+    "superAdminReply": "सुपर एडमिन उत्तर"
+  },
+  "escalate": {
+    "title": "विभाग एडमिन शिकायत बॉक्स",
+    "subtitle": "किसी विभाग एडमिन की देरी या कार्य गुणवत्ता की शिकायत करें। यह सीधे सुपर एडमिन को भेजी जाएगी।",
+    "department": "विभाग",
+    "ticketIdOptional": "संबंधित टिकट आईडी (वैकल्पिक)",
+    "subject": "विषय",
+    "message": "अपनी शिकायत लिखें",
+    "submit": "सुपर एडमिन को भेजें",
+    "myHistory": "मेरी भेजी गई शिकायतें",
+    "noHistory": "अभी तक कोई शिकायत नहीं भेजी गई है।",
+    "replyLabel": "सुपर एडमिन का उत्तर",
+    "reportDeptAdmin": "विभाग एडमिन कार्य की शिकायत करें"
   }
 }

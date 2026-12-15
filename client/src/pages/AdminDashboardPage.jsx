@@ -17,6 +17,9 @@ export function AdminDashboardPage() {
   const [breakdown, setBreakdown] = useState([]);
   const [complaints, setComplaints] = useState([]);
   const [slaConfigs, setSlaConfigs] = useState([]);
+  const [escalations, setEscalations] = useState([]);
+  const [escReplies, setEscReplies] = useState({});
+  const [escStatuses, setEscStatuses] = useState({});
 
   const [statusFilter, setStatusFilter] = useState("");
   const [priorityFilter, setPriorityFilter] = useState("");
@@ -40,8 +43,12 @@ export function AdminDashboardPage() {
     setComplaints(listRes.complaints || []);
 
     if (isSuper) {
-      const slaRes = await apiRequest("/api/sla");
+      const [slaRes, escRes] = await Promise.all([
+        apiRequest("/api/sla"),
+        apiRequest("/api/escalations/admin"),
+      ]);
       setSlaConfigs(slaRes.configs || []);
+      setEscalations(escRes.escalations || []);
     }
   }
 
@@ -64,6 +71,19 @@ export function AdminDashboardPage() {
     } catch (err) {
       setSlaMsg(err.message);
     }
+  }
+
+  async function handleEscalationUpdate(id, currentStatus, currentReply) {
+    try {
+      const status = escStatuses[id] || currentStatus;
+      const superAdminReply =
+        escReplies[id] !== undefined ? escReplies[id] : currentReply || "";
+      await apiRequest(`/api/escalations/admin/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ status, superAdminReply }),
+      });
+      loadAll();
+    } catch {}
   }
 
   return (
@@ -282,6 +302,155 @@ export function AdminDashboardPage() {
           </table>
         </div>
       </div>
+
+      {/* Super Admin: Department Admin Work Audit */}
+      {isSuper && (
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <h2 className="text-base font-extrabold text-slate-900">{t("admin.workAudit")}</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs text-left">
+              <thead className="bg-slate-50 text-slate-500 uppercase">
+                <tr>
+                  <th className="p-3">{t("complaints.ticketId")}</th>
+                  <th className="p-3">{t("complaints.department")}</th>
+                  <th className="p-3">{t("admin.beforePhoto")}</th>
+                  <th className="p-3">{t("admin.afterPhoto")}</th>
+                  <th className="p-3">{t("admin.latestRemark")}</th>
+                  <th className="p-3"></th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {complaints.map((c) => {
+                  const latest =
+                    c.remarks && c.remarks.length > 0
+                      ? c.remarks[c.remarks.length - 1]
+                      : null;
+                  return (
+                    <tr key={`audit-${c.id}`} className="hover:bg-slate-50">
+                      <td className="p-3 font-extrabold text-[#1E40AF]">{c.ticketId}</td>
+                      <td className="p-3 font-semibold">{c.department}</td>
+                      <td className="p-3">
+                        {c.imageUrl ? (
+                          <img
+                            src={c.imageUrl}
+                            alt="Before"
+                            className="w-12 h-12 rounded-lg object-cover border border-slate-200"
+                          />
+                        ) : (
+                          <span className="text-slate-400">—</span>
+                        )}
+                      </td>
+                      <td className="p-3">
+                        {c.afterImageUrl ? (
+                          <img
+                            src={c.afterImageUrl}
+                            alt="After"
+                            className="w-12 h-12 rounded-lg object-cover border border-emerald-200"
+                          />
+                        ) : (
+                          <span className="text-slate-400">—</span>
+                        )}
+                      </td>
+                      <td className="p-3 max-w-xs">
+                        {latest ? (
+                          <div>
+                            <span className="font-bold text-slate-800">{latest.authorName}: </span>
+                            <span className="text-slate-600">{latest.text}</span>
+                          </div>
+                        ) : (
+                          <span className="text-slate-400">—</span>
+                        )}
+                      </td>
+                      <td className="p-3">
+                        <Link
+                          to={`/complaints/${c.id}`}
+                          className="text-xs font-bold text-[#1E40AF] hover:underline"
+                        >
+                          {t("complaints.viewDetails")}
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* Super Admin: Direct Citizen Complaints Against Dept Admins */}
+      {isSuper && (
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <h2 className="text-base font-extrabold text-slate-900">
+            {t("admin.escalationsTitle")} ({escalations.length})
+          </h2>
+          {escalations.length === 0 ? (
+            <p className="text-xs text-slate-500">{t("escalate.noHistory")}</p>
+          ) : (
+            <div className="space-y-3">
+              {escalations.map((e) => (
+                <div key={e.id} className="border border-slate-200 rounded-xl p-4 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-extrabold text-[#1E40AF]">
+                        {e.escalationId}
+                      </span>
+                      <span className="text-xs font-semibold bg-slate-100 px-2 py-0.5 rounded-full">
+                        {e.department}
+                      </span>
+                      {e.ticketId && (
+                        <span className="text-xs text-slate-500">Ticket: {e.ticketId}</span>
+                      )}
+                      <span className="text-xs text-slate-500">
+                        · {e.citizenName} ({e.citizenEmail})
+                      </span>
+                    </div>
+                    <span className="text-xs font-bold bg-blue-50 text-[#1E40AF] px-2.5 py-0.5 rounded-full">
+                      {e.status}
+                    </span>
+                  </div>
+                  <p className="text-sm font-bold text-slate-900">{e.subject}</p>
+                  <p className="text-xs text-slate-600">{e.message}</p>
+                  <div className="grid sm:grid-cols-4 gap-2 pt-2">
+                    <select
+                      value={escStatuses[e.id] || e.status}
+                      onChange={(ev) =>
+                        setEscStatuses((prev) => ({ ...prev, [e.id]: ev.target.value }))
+                      }
+                      className="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white"
+                    >
+                      <option value="Open">Open</option>
+                      <option value="Reviewed">Reviewed</option>
+                      <option value="Resolved">Resolved</option>
+                    </select>
+                    <input
+                      value={
+                        escReplies[e.id] !== undefined
+                          ? escReplies[e.id]
+                          : e.superAdminReply || ""
+                      }
+                      onChange={(ev) =>
+                        setEscReplies((prev) => ({ ...prev, [e.id]: ev.target.value }))
+                      }
+                      placeholder={t("admin.superAdminReply")}
+                      className="sm:col-span-2 border border-slate-300 rounded-lg px-3 py-1.5 text-xs"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleEscalationUpdate(e.id, e.status, e.superAdminReply)
+                      }
+                      className="bg-[#1E40AF] hover:bg-blue-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg"
+                    >
+                      {t("admin.saveUpdate")}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

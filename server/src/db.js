@@ -88,6 +88,21 @@ async function getDb(customPath) {
       createdAt TEXT NOT NULL,
       FOREIGN KEY(userId) REFERENCES users(id) ON DELETE CASCADE
     );
+
+    CREATE TABLE IF NOT EXISTS escalations (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      escalationId TEXT NOT NULL UNIQUE,
+      department TEXT NOT NULL,
+      ticketId TEXT DEFAULT '',
+      subject TEXT NOT NULL,
+      message TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'Open',
+      superAdminReply TEXT DEFAULT '',
+      createdBy INTEGER NOT NULL,
+      createdAt TEXT NOT NULL,
+      reviewedAt TEXT,
+      FOREIGN KEY(createdBy) REFERENCES users(id) ON DELETE CASCADE
+    );
   `);
 
   for (const [category, hours] of Object.entries(DEFAULT_SLA_HOURS)) {

@@ -10,7 +10,7 @@ const {
   STATUSES,
 } = require("../config/departments");
 const { requireAuth, requireRole } = require("../middleware/auth");
-const { upload } = require("../middleware/upload");
+const { upload, fileToDataUrl } = require("../middleware/upload");
 
 const router = express.Router();
 
@@ -123,7 +123,7 @@ router.post("/", requireAuth, upload.single("photo"), async (req, res, next) => 
     }
 
     const department = CATEGORY_DEPARTMENT_MAP[category];
-    const imageUrl = req.file ? `/uploads/${req.file.filename}` : null;
+    const imageUrl = fileToDataUrl(req.file);
     const createdDate = new Date();
 
     if (isMongoEnabled()) {
@@ -305,6 +305,10 @@ router.get(
 
       sql += " ORDER BY c.id DESC";
       const rows = await db.all(sql, params);
+      if (req.user.role === "super_admin") {
+        const enriched = await Promise.all(rows.map((r) => attachRemarks(db, r)));
+        return res.json({ complaints: enriched });
+      }
       return res.json({ complaints: rows });
     } catch (err) {
       return next(err);
@@ -352,6 +356,7 @@ router.patch(
       }
 
       const now = new Date();
+      const uploadedAfterUrl = fileToDataUrl(req.file);
 
       if (isMongoEnabled()) {
         const complaint = await Complaint.findById(req.params.id);
@@ -363,7 +368,7 @@ router.patch(
         }
 
         complaint.status = nextStatus;
-        if (req.file) complaint.afterImageUrl = `/uploads/${req.file.filename}`;
+        if (uploadedAfterUrl) complaint.afterImageUrl = uploadedAfterUrl;
         if (nextStatus === "Resolved") {
           complaint.resolvedAt = now;
           complaint.resolutionMs = Math.max(0, now.getTime() - new Date(complaint.createdAt).getTime());
@@ -373,7 +378,7 @@ router.patch(
           text: remarkText || `Status updated to ${nextStatus}.`,
           authorName: req.user.name,
           authorRole: req.user.role,
-          afterImageUrl: req.file ? `/uploads/${req.file.filename}` : null,
+          afterImageUrl: uploadedAfterUrl,
           createdAt: now,
         });
         await complaint.save();
@@ -390,7 +395,7 @@ router.patch(
       }
 
       const nowIso = now.toISOString();
-      const afterImageUrl = req.file ? `/uploads/${req.file.filename}` : complaint.afterImageUrl;
+      const afterImageUrl = uploadedAfterUrl || complaint.afterImageUrl;
       let resolvedAt = complaint.resolvedAt;
       let resolutionMs = complaint.resolutionMs;
       if (nextStatus === "Resolved") {
@@ -411,7 +416,7 @@ router.patch(
           remarkText || `Status updated to ${nextStatus}.`,
           req.user.name,
           req.user.role,
-          req.file ? `/uploads/${req.file.filename}` : null,
+          uploadedAfterUrl,
           nowIso,
         ]
       );

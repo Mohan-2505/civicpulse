@@ -85,13 +85,23 @@ export function ComplaintDetailPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <Link
-        to={isAdmin ? "/admin" : "/my-complaints"}
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E40AF] hover:underline"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        Back
-      </Link>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link
+          to={isAdmin ? "/admin" : "/my-complaints"}
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E40AF] hover:underline"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back
+        </Link>
+        {user?.role === "citizen" && (
+          <Link
+            to={`/escalate?ticketId=${encodeURIComponent(complaint.ticketId)}&dept=${encodeURIComponent(complaint.department)}`}
+            className="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 hover:bg-amber-100 px-3.5 py-1.5 rounded-xl"
+          >
+            {t("escalate.reportDeptAdmin")}
+          </Link>
+        )}
+      </div>
 
       {error && (
         <div className="bg-red-50 border border-red-200 text-red-700 text-xs font-medium rounded-xl p-3">

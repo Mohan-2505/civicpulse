@@ -43,6 +43,9 @@ export function Navbar() {
               <Link to="/my-complaints" className="hover:text-[#1E40AF]">
                 {t("nav.myComplaints")}
               </Link>
+              <Link to="/escalate" className="hover:text-[#1E40AF]">
+                {t("nav.escalateAdmin")}
+              </Link>
             </>
           )}
           {(user?.role === "admin" || user?.role === "super_admin") && (
@@ -119,6 +122,9 @@ export function Navbar() {
               </Link>
               <Link to="/my-complaints" onClick={() => setOpen(false)} className="block py-1.5 font-medium">
                 {t("nav.myComplaints")}
+              </Link>
+              <Link to="/escalate" onClick={() => setOpen(false)} className="block py-1.5 font-medium">
+                {t("nav.escalateAdmin")}
               </Link>
             </>
           )}

@@ -5,23 +5,22 @@ const multer = require("multer");
 const UPLOAD_DIR = path.join(__dirname, "..", "..", "uploads");
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, UPLOAD_DIR),
-  filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname || ".jpg").toLowerCase() || ".jpg";
-    const unique = `${Date.now()}-${Math.round(Math.random() * 1e9)}${ext}`;
-    cb(null, unique);
-  },
-});
-
+// Use memoryStorage so images are stored directly in MongoDB/SQLite as Data URLs
+// and never lost on ephemeral hosts (like Render Free tier).
 const upload = multer({
-  storage,
+  storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
-    const allowed = ["image/jpeg", "image/png", "image/webp", "image/jpg"];
+    const allowed = ["image/jpeg", "image/png", "image/webp", "image/jpg", "image/gif"];
     if (allowed.includes(file.mimetype)) return cb(null, true);
-    return cb(new Error("Only JPG, PNG, and WEBP images are allowed."));
+    return cb(new Error("Only JPG, PNG, WEBP, and GIF images are allowed."));
   },
 });
 
-module.exports = { upload, UPLOAD_DIR };
+function fileToDataUrl(file) {
+  if (!file || !file.buffer) return null;
+  const mime = file.mimetype || "image/jpeg";
+  return `data:${mime};base64,${file.buffer.toString("base64")}`;
+}
+
+module.exports = { upload, fileToDataUrl, UPLOAD_DIR };

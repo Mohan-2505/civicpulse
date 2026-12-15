@@ -6,6 +6,7 @@
     "home": "Home",
     "reportIssue": "Report an Issue",
     "myComplaints": "My Complaints",
+    "escalateAdmin": "Admin Complaint Box",
     "adminDashboard": "Department Dashboard",
     "superAdmin": "Super Admin",
     "citizenLogin": "Citizen Login",
@@ -132,6 +133,25 @@
     "remarkOptional": "Remark (optional)",
     "uploadAfterPhoto": "Resolution Photo (optional)",
     "saveUpdate": "Save Update",
-    "slaConfig": "SLA Configuration (Hours)"
+    "slaConfig": "SLA Configuration (Hours)",
+    "workAudit": "Department Admin Work Audit",
+    "beforePhoto": "Before",
+    "afterPhoto": "After",
+    "latestRemark": "Latest Remark",
+    "escalationsTitle": "Citizen Complaints Against Dept Admins",
+    "superAdminReply": "Super Admin Reply"
+  },
+  "escalate": {
+    "title": "Department Admin Complaint Box",
+    "subtitle": "Report delays, unresponsiveness, or poor work quality by a department admin. Sent directly to the Super Admin.",
+    "department": "Department",
+    "ticketIdOptional": "Related Ticket ID (optional)",
+    "subject": "Subject",
+    "message": "Describe your complaint",
+    "submit": "Send to Super Admin",
+    "myHistory": "My Submitted Admin Complaints",
+    "noHistory": "No complaints submitted against department admins yet.",
+    "replyLabel": "Super Admin Response",
+    "reportDeptAdmin": "Complain About Dept Admin Work"
   }
 }
