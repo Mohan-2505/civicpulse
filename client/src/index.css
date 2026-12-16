@@ -13,3 +13,64 @@
   stroke-dasharray: 120;
   animation: pulseLine 1.8s ease-in-out infinite;
 }
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.btn-tactile {
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.btn-tactile:hover {
+  transform: translateY(-2px);
+}
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+/* Global Dark Mode surface & form support for inner pages */
+.dark .bg-white {
+  background-color: #111E22;
+}
+.dark .bg-slate-50 {
+  background-color: #0D1A1D;
+}
+.dark .bg-slate-100 {
+  background-color: #16272C;
+}
+.dark .border-slate-200,
+.dark .border-slate-300 {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: #E6F4F4;
+}
+.dark .text-slate-700,
+.dark .text-slate-600 {
+  color: #B4CDCE;
+}
+.dark .text-slate-500 {
+  color: #84A3A6;
+}
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #091315;
+  color: #E6F4F4;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.08);
+}

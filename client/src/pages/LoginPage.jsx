@@ -156,7 +156,7 @@ export function LoginPage({ isAdminLogin = false }) {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full bg-[#1E40AF] hover:bg-blue-900 disabled:opacity-60 text-white font-bold py-3 rounded-xl text-sm transition"
+            className="btn-tactile w-full bg-[#0F766E] hover:bg-[#0D655E] dark:bg-[#14B8A6] dark:text-slate-950 disabled:opacity-60 text-white font-bold py-3 rounded-full text-sm transition"
           >
             {submitting ? "..." : t("auth.signIn")}
           </button>
