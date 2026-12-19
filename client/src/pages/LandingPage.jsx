@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { TiltedCard } from "../components/TiltedCard";
 
 const DEPARTMENTS_MATRIX = [
   {
@@ -200,12 +201,12 @@ export function LandingPage() {
             </h2>
           </div>
           <p className="text-sm text-[#516B6E] dark:text-slate-400 max-w-md">
-            Pinpoint issues in seconds, enforce branch-level accountability, and track every SLA deadline in real time.
+            Tilt or move your device over any pillar to inspect live GPS pinning, strict branch routing, and SLA guarantees.
           </p>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-6">
-          <div className="bg-white dark:bg-[#111E22] rounded-2xl border border-[#D9E4E4] dark:border-white/10 p-6 shadow-sm hover:-translate-y-1 transition duration-200 space-y-3">
+          <TiltedCard className="bg-white dark:bg-[#111E22] rounded-2xl border border-[#D9E4E4] dark:border-white/10 p-6 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <div className="w-11 h-11 rounded-xl bg-[#E6FAF5] dark:bg-[#14B8A6]/15 flex items-center justify-center">
                 <MapPin className="w-5 h-5 text-[#0F766E] dark:text-[#2ACBB6]" />
@@ -220,9 +221,9 @@ export function LandingPage() {
             <p className="text-sm text-[#516B6E] dark:text-slate-400">
               Drag the map beneath a fixed center pin, reverse-geocode via OpenStreetMap, or pick Home/Work from Saved Addresses.
             </p>
-          </div>
+          </TiltedCard>
 
-          <div className="bg-white dark:bg-[#111E22] rounded-2xl border border-[#D9E4E4] dark:border-white/10 p-6 shadow-sm hover:-translate-y-1 transition duration-200 space-y-3">
+          <TiltedCard className="bg-white dark:bg-[#111E22] rounded-2xl border border-[#D9E4E4] dark:border-white/10 p-6 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <div className="w-11 h-11 rounded-xl bg-orange-50 dark:bg-orange-500/15 flex items-center justify-center">
                 <ShieldCheck className="w-5 h-5 text-[#F97316]" />
@@ -237,9 +238,9 @@ export function LandingPage() {
             <p className="text-sm text-[#516B6E] dark:text-slate-400">
               Every category routes on the backend to its exact department admin with ticket-ID search scoped strictly to their branch.
             </p>
-          </div>
+          </TiltedCard>
 
-          <div className="bg-white dark:bg-[#111E22] rounded-2xl border border-[#D9E4E4] dark:border-white/10 p-6 shadow-sm hover:-translate-y-1 transition duration-200 space-y-3">
+          <TiltedCard className="bg-white dark:bg-[#111E22] rounded-2xl border border-[#D9E4E4] dark:border-white/10 p-6 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <div className="w-11 h-11 rounded-xl bg-[#E6FAF5] dark:bg-[#14B8A6]/15 flex items-center justify-center">
                 <Clock className="w-5 h-5 text-[#0F766E] dark:text-[#2ACBB6]" />
@@ -254,9 +255,9 @@ export function LandingPage() {
             <p className="text-sm text-[#516B6E] dark:text-slate-400">
               Real-time deadline countdowns, automated 15-minute overdue detection, and before/after photo resolution tracking.
             </p>
-          </div>
+          </TiltedCard>
 
-          <div className="bg-white dark:bg-[#111E22] rounded-2xl border border-[#D9E4E4] dark:border-white/10 p-6 shadow-sm hover:-translate-y-1 transition duration-200 space-y-3">
+          <TiltedCard className="bg-white dark:bg-[#111E22] rounded-2xl border border-[#D9E4E4] dark:border-white/10 p-6 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <div className="w-11 h-11 rounded-xl bg-orange-50 dark:bg-orange-500/15 flex items-center justify-center">
                 <ShieldAlert className="w-5 h-5 text-[#F97316]" />
@@ -271,7 +272,7 @@ export function LandingPage() {
             <p className="text-sm text-[#516B6E] dark:text-slate-400">
               Super Admin inspects department work photos and remarks, and receives direct citizen complaints about department admins.
             </p>
-          </div>
+          </TiltedCard>
         </div>
       </section>
 
@@ -314,7 +315,7 @@ export function LandingPage() {
               ))}
             </div>
 
-            <div className="lg:col-span-7 bg-[#111E22] border border-white/10 rounded-3xl p-7 space-y-5">
+            <TiltedCard maxTilt={6} className="lg:col-span-7 bg-[#111E22] border border-white/10 rounded-3xl p-7 space-y-5">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-xs font-bold bg-[#14B8A6]/15 text-[#2ACBB6] px-3 py-1 rounded-full">
                   {activeDept.badge}
@@ -332,7 +333,7 @@ export function LandingPage() {
                 {t("landing.reportBtn")}
                 <ArrowRight className="w-4 h-4" />
               </Link>
-            </div>
+            </TiltedCard>
           </div>
         </div>
       </section>
