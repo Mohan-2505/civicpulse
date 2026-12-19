@@ -26,6 +26,7 @@ export function AdminDashboardPage() {
   const [deptFilter, setDeptFilter] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [slaMsg, setSlaMsg] = useState("");
+  const [loading, setLoading] = useState(true);
 
   async function loadAll() {
     const params = new URLSearchParams();
@@ -34,28 +35,36 @@ export function AdminDashboardPage() {
     if (isSuper && deptFilter) params.set("department", deptFilter);
     if (searchQuery.trim()) params.set("q", searchQuery.trim());
 
-    const [statsRes, listRes] = await Promise.all([
-      apiRequest("/api/complaints/admin/stats"),
-      apiRequest(`/api/complaints/admin/list?${params.toString()}`),
-    ]);
-    setStats(statsRes.stats);
-    setBreakdown(statsRes.departmentBreakdown || []);
-    setComplaints(listRes.complaints || []);
-
-    if (isSuper) {
-      const [slaRes, escRes] = await Promise.all([
-        apiRequest("/api/sla"),
-        apiRequest("/api/escalations/admin"),
-      ]);
-      setSlaConfigs(slaRes.configs || []);
-      setEscalations(escRes.escalations || []);
+    try {
+      const requests = [
+        apiRequest("/api/complaints/admin/stats"),
+        apiRequest(`/api/complaints/admin/list?${params.toString()}`),
+      ];
+      if (isSuper) {
+        requests.push(apiRequest("/api/sla"));
+        requests.push(apiRequest("/api/escalations/admin"));
+      }
+      const [statsRes, listRes, slaRes, escRes] = await Promise.all(requests);
+      setStats(statsRes.stats);
+      setBreakdown(statsRes.departmentBreakdown || []);
+      setComplaints(listRes.complaints || []);
+      if (isSuper) {
+        setSlaConfigs(slaRes?.configs || []);
+        setEscalations(escRes?.escalations || []);
+      }
+    } finally {
+      setLoading(false);
     }
   }
 
   useEffect(() => {
+    if (!searchQuery.trim()) {
+      loadAll().catch(() => {});
+      return;
+    }
     const timer = setTimeout(() => {
       loadAll().catch(() => {});
-    }, 250);
+    }, 200);
     return () => clearTimeout(timer);
   }, [statusFilter, priorityFilter, deptFilter, searchQuery]);
 

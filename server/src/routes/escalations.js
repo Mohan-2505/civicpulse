@@ -86,13 +86,14 @@ router.get("/admin", requireAuth, requireRole("super_admin"), async (_req, res, 
     if (isMongoEnabled()) {
       const docs = await Escalation.find()
         .populate("createdBy", "name email")
-        .sort({ createdAt: -1 });
-      const escalations = docs.map((d) => {
-        const obj = d.toJSON();
-        obj.citizenName = d.createdBy?.name || "";
-        obj.citizenEmail = d.createdBy?.email || "";
-        return obj;
-      });
+        .sort({ createdAt: -1 })
+        .lean();
+      const escalations = docs.map((d) => ({
+        ...d,
+        id: String(d._id),
+        citizenName: d.createdBy?.name || "",
+        citizenEmail: d.createdBy?.email || "",
+      }));
       return res.json({ escalations });
     }
     const db = await getDb();

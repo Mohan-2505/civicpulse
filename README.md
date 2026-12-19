@@ -1,6 +1,6 @@
 # CivicPulse — Smart Community Complaint Management System
 
-**Tagline:** *Report. Track. Resolved.*
+**Tagline:** *Pin it. Ping it. Fixed it.*
 
 CivicPulse is a full-stack civic issue reporting and SLA-tracked department routing platform built with **React + Vite + Tailwind CSS**, **Node.js + Express**, **SQLite**, **JWT**, **Multer**, **Leaflet + OpenStreetMap (Nominatim)**, **node-cron**, and **react-i18next** (English, हिन्दी, ಕನ್ನಡ).
 

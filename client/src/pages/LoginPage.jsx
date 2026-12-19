@@ -121,7 +121,7 @@ export function LoginPage({ isAdminLogin = false }) {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
-              {t("auth.email")}
+              {t("auth.email")} <span className="text-red-600">*</span>
             </label>
             <input
               type="email"
@@ -133,7 +133,7 @@ export function LoginPage({ isAdminLogin = false }) {
           </div>
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
-              {t("auth.password")}
+              {t("auth.password")} <span className="text-red-600">*</span>
             </label>
             <div className="relative">
               <input

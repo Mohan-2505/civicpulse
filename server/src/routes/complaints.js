@@ -268,13 +268,14 @@ router.get(
 
         const docs = await Complaint.find(filter)
           .populate("createdBy", "name email")
-          .sort({ createdAt: -1 });
-        const complaints = docs.map((d) => {
-          const obj = d.toJSON();
-          obj.citizenName = d.createdBy?.name || "";
-          obj.citizenEmail = d.createdBy?.email || "";
-          return obj;
-        });
+          .sort({ createdAt: -1 })
+          .lean();
+        const complaints = docs.map((d) => ({
+          ...d,
+          id: String(d._id),
+          citizenName: d.createdBy?.name || "",
+          citizenEmail: d.createdBy?.email || "",
+        }));
         return res.json({ complaints });
       }
 

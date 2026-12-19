@@ -19,7 +19,7 @@ export function SplashScreen() {
         </svg>
         <div className="text-center">
           <h1 className="text-2xl font-extrabold tracking-tight">CivicPulse</h1>
-          <p className="text-sm text-teal-300 font-medium mt-1">Report. Track. Resolved.</p>
+          <p className="text-sm text-teal-300 font-medium mt-1">Pin it. Ping it. Fixed it.</p>
         </div>
       </div>
     </div>

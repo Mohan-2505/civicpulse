@@ -108,8 +108,7 @@ export function LandingPage() {
             <p className="text-lg sm:text-2xl text-[#516B6E] dark:text-slate-300 leading-relaxed max-w-3xl">
               <span className="font-serif italic text-[#0F766E] dark:text-[#2ACBB6] font-medium">
                 {t("tagline")}
-              </span>{" "}
-              — {t("landing.heroDesc")}
+              </span>
             </p>
 
             {/* CTA Row */}

@@ -54,7 +54,9 @@ export function RegisterPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">{t("auth.name")}</label>
+            <label className="block text-xs font-bold text-slate-700 mb-1">
+              {t("auth.name")} <span className="text-red-600">*</span>
+            </label>
             <input
               required
               value={name}
@@ -63,7 +65,9 @@ export function RegisterPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">{t("auth.email")}</label>
+            <label className="block text-xs font-bold text-slate-700 mb-1">
+              {t("auth.email")} <span className="text-red-600">*</span>
+            </label>
             <input
               type="email"
               required
@@ -74,7 +78,7 @@ export function RegisterPage() {
           </div>
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
-              {t("auth.password")}
+              {t("auth.password")} <span className="text-red-600">*</span>
             </label>
             <div className="relative">
               <input
