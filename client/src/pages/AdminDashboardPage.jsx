@@ -274,26 +274,30 @@ export function AdminDashboardPage() {
               {complaints.map((c) => (
                 <tr
                   key={c.id}
-                  className={c.status === "Overdue" ? "bg-red-50/80 text-red-950" : "hover:bg-slate-50"}
+                  className={
+                    c.status === "Overdue"
+                      ? "bg-red-50/80 dark:bg-red-950/35 text-red-950 dark:text-red-200"
+                      : "hover:bg-slate-50 dark:hover:bg-white/5"
+                  }
                 >
-                  <td className="p-3 font-extrabold text-[#1E40AF]">{c.ticketId}</td>
+                  <td className="p-3 font-extrabold text-[#1E40AF] dark:text-[#2ACBB6] whitespace-nowrap">{c.ticketId}</td>
                   <td className="p-3">
                     <div className="font-bold text-slate-900">{c.title}</div>
                     <div className="text-slate-500">{c.houseNo}, {c.area || c.formattedAddress}</div>
                   </td>
-                  <td className="p-3 font-semibold">{t(`priorities.${c.priority}`, c.priority)}</td>
-                  <td className="p-3 font-bold">{t(`statuses.${c.status}`, c.status)}</td>
-                  <td className="p-3">
+                  <td className="p-3 font-semibold whitespace-nowrap">{t(`priorities.${c.priority}`, c.priority)}</td>
+                  <td className="p-3 font-bold whitespace-nowrap">{t(`statuses.${c.status}`, c.status)}</td>
+                  <td className="p-3 whitespace-nowrap">
                     <SlaCountdown
                       deadline={c.deadline}
                       status={c.status}
                       resolutionMs={c.resolutionMs}
                     />
                   </td>
-                  <td className="p-3">
+                  <td className="p-3 whitespace-nowrap">
                     <Link
                       to={`/complaints/${c.id}`}
-                      className="bg-blue-50 text-[#1E40AF] font-bold px-3 py-1.5 rounded-lg hover:bg-blue-100"
+                      className="inline-block whitespace-nowrap bg-blue-50 dark:bg-[#14B8A6]/15 text-[#1E40AF] dark:text-[#2ACBB6] font-bold px-3.5 py-1.5 rounded-lg hover:bg-blue-100 dark:hover:bg-[#14B8A6]/25"
                     >
                       {t("complaints.viewDetails")}
                     </Link>

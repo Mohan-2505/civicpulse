@@ -172,9 +172,9 @@ export function EscalatePage() {
                 <p className="text-sm font-bold text-slate-900">{item.subject}</p>
                 <p className="text-xs text-slate-600">{item.message}</p>
                 {item.superAdminReply && (
-                  <div className="mt-2 bg-blue-50 border border-blue-200 rounded-lg p-2.5 text-xs">
-                    <strong className="text-[#1E40AF]">{t("escalate.replyLabel")}: </strong>
-                    <span className="text-slate-800">{item.superAdminReply}</span>
+                  <div className="mt-2 bg-blue-50 dark:bg-teal-950/60 border border-blue-200 dark:border-teal-700/50 rounded-lg p-2.5 text-xs">
+                    <strong className="text-[#1E40AF] dark:text-[#2ACBB6]">{t("escalate.replyLabel")}: </strong>
+                    <span className="text-slate-800 dark:text-slate-100">{item.superAdminReply}</span>
                   </div>
                 )}
               </div>
