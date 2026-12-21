@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import { Navbar } from "./components/Navbar";
@@ -23,6 +25,12 @@ function ProtectedRoute({ roles, children }) {
 
 function AppRoutes() {
   const { loading } = useAuth();
+  const { t, i18n } = useTranslation();
+
+  useEffect(() => {
+    document.title = `${t("appName")} — ${t("tagline")}`;
+  }, [i18n.language, t]);
+
   if (loading) return <SplashScreen />;
 
   return (

@@ -14,41 +14,11 @@ import { useAuth } from "../context/AuthContext";
 import { TiltedCard } from "../components/TiltedCard";
 
 const DEPARTMENTS_MATRIX = [
-  {
-    num: "01",
-    name: "Electricity",
-    sla: "24 Hours SLA",
-    badge: "Urgent Grid",
-    desc: "Transformer sparks, power outages, exposed cables, and voltage fluctuations routed straight to the Electricity Admin.",
-  },
-  {
-    num: "02",
-    name: "Water",
-    sla: "48 Hours SLA",
-    badge: "Supply & Leaks",
-    desc: "Pipeline bursts, low water pressure, contamination, and valve leaks routed directly to the Water Supply Admin.",
-  },
-  {
-    num: "03",
-    name: "Road",
-    sla: "7 Days SLA",
-    badge: "Infrastructure",
-    desc: "Potholes, broken pavements, waterlogging, and damaged speed breakers routed to the Road Engineering Admin.",
-  },
-  {
-    num: "04",
-    name: "Garbage/Sanitation",
-    sla: "24 Hours SLA",
-    badge: "Cleanliness",
-    desc: "Overflowing bins, missed waste collection, and clogged drains routed directly to the Sanitation Admin.",
-  },
-  {
-    num: "05",
-    name: "Streetlight",
-    sla: "72 Hours SLA",
-    badge: "Public Safety",
-    desc: "Non-functional street lamps, flickering poles, and dark junctions routed to the Streetlight Maintenance Admin.",
-  },
+  { num: "01", name: "Electricity" },
+  { num: "02", name: "Water" },
+  { num: "03", name: "Road" },
+  { num: "04", name: "Garbage/Sanitation" },
+  { num: "05", name: "Streetlight" },
 ];
 
 const TESTIMONIALS = [
@@ -90,20 +60,20 @@ export function LandingPage() {
           {/* Top Metadata Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#D9E4E4] dark:border-white/10 font-mono text-[11px] tracking-widest uppercase text-[#516B6E] dark:text-slate-400">
             <span className="font-semibold text-[#0F766E] dark:text-[#2ACBB6]">
-              ✦ CIVICPULSE · {t("landing.badge")}
+              ✦ {t("appName").toUpperCase()} · {t("landing.badge")}
             </span>
             <div className="flex items-center gap-2.5">
               <span className="bg-[#E6FAF5] dark:bg-[#14B8A6]/15 text-[#0E5E58] dark:text-[#2ACBB6] px-2.5 py-1 rounded-full font-bold">
-                5 DEPARTMENTS
+                {t("landing.deptsPill")}
               </span>
-              <span>LIVE SLA · EN / हि / ಕ</span>
+              <span>{t("landing.liveSlaPill")}</span>
             </div>
           </div>
 
           {/* Oversized Display Wordmark + Mixed Serif Subtitle */}
           <div className="space-y-5 max-w-4xl">
             <h1 className="font-extrabold tracking-tight leading-[0.95] text-[clamp(3.1rem,8.5vw,6.8rem)] text-[#132A2C] dark:text-white">
-              CivicPulse
+              {t("appName")}
             </h1>
             <p className="text-lg sm:text-2xl text-[#516B6E] dark:text-slate-300 leading-relaxed max-w-3xl">
               <span className="font-serif italic text-[#0F766E] dark:text-[#2ACBB6] font-medium">
@@ -145,25 +115,25 @@ export function LandingPage() {
             <div className="border-t-2 border-[#0F766E] dark:border-[#2ACBB6] pt-3">
               <strong className="block text-3xl font-extrabold text-[#0F766E] dark:text-[#2ACBB6]">5</strong>
               <span className="text-xs font-semibold text-[#516B6E] dark:text-slate-400">
-                Routed Departments
+                {t("landing.kpiDepts")}
               </span>
             </div>
             <div className="border-t-2 border-[#132A2C] dark:border-slate-500 pt-3">
               <strong className="block text-3xl font-extrabold text-[#132A2C] dark:text-white">24h–7d</strong>
               <span className="text-xs font-semibold text-[#516B6E] dark:text-slate-400">
-                Configurable SLA Windows
+                {t("landing.kpiSla")}
               </span>
             </div>
             <div className="border-t-2 border-[#F97316] pt-3">
               <strong className="block text-3xl font-extrabold text-[#F97316]">3</strong>
               <span className="text-xs font-semibold text-[#516B6E] dark:text-slate-400">
-                Languages (EN · HI · KN)
+                {t("landing.kpiLangs")}
               </span>
             </div>
             <div className="border-t-2 border-[#132A2C] dark:border-slate-500 pt-3">
               <strong className="block text-3xl font-extrabold text-[#132A2C] dark:text-white">100%</strong>
               <span className="text-xs font-semibold text-[#516B6E] dark:text-slate-400">
-                Backend Branch Isolation
+                {t("landing.kpiIsolation")}
               </span>
             </div>
           </div>
@@ -175,13 +145,13 @@ export function LandingPage() {
         <div className="animate-marquee items-center gap-8 font-mono text-xs font-bold tracking-[0.2em] uppercase text-[#516B6E] dark:text-slate-400">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="flex items-center gap-8 shrink-0">
-              <span className="text-[#0F766E] dark:text-[#2ACBB6]">LOCAL ACTION</span>
+              <span className="text-[#0F766E] dark:text-[#2ACBB6]">{t("landing.marquee1")}</span>
               <span>·</span>
-              <span>CENTER-PIN OSM MAP</span>
+              <span>{t("landing.marquee2")}</span>
               <span>·</span>
-              <span className="text-[#F97316]">AUTOMATED SLA ROUTING</span>
+              <span className="text-[#F97316]">{t("landing.marquee3")}</span>
               <span>·</span>
-              <span>PERSISTENT PHOTO EVIDENCE</span>
+              <span>{t("landing.marquee4")}</span>
               <span>·</span>
             </div>
           ))}
@@ -193,14 +163,14 @@ export function LandingPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono text-xs font-bold tracking-widest uppercase text-[#0F766E] dark:text-[#2ACBB6]">
-              01 · CORE CAPABILITIES
+              {t("landing.capEyebrow")}
             </p>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#132A2C] dark:text-white mt-1">
-              Built for real-world civic coordination.
+              {t("landing.capTitle")}
             </h2>
           </div>
           <p className="text-sm text-[#516B6E] dark:text-slate-400 max-w-md">
-            Tilt or move your device over any pillar to inspect live GPS pinning, strict branch routing, and SLA guarantees.
+            {t("landing.capSub")}
           </p>
         </div>
 
@@ -211,14 +181,14 @@ export function LandingPage() {
                 <MapPin className="w-5 h-5 text-[#0F766E] dark:text-[#2ACBB6]" />
               </div>
               <span className="font-mono text-[11px] font-bold bg-[#E6FAF5] dark:bg-[#14B8A6]/15 text-[#0E5E58] dark:text-[#2ACBB6] px-2.5 py-1 rounded-full">
-                Live GPS &amp; OSM
+                {t("landing.cap1Tag")}
               </span>
             </div>
             <h3 className="text-lg font-extrabold text-[#132A2C] dark:text-white">
-              Center-Pin Map &amp; Saved Addresses
+              {t("landing.cap1Title")}
             </h3>
             <p className="text-sm text-[#516B6E] dark:text-slate-400">
-              Drag the map beneath a fixed center pin, reverse-geocode via OpenStreetMap, or pick Home/Work from Saved Addresses.
+              {t("landing.cap1Desc")}
             </p>
           </TiltedCard>
 
@@ -228,14 +198,14 @@ export function LandingPage() {
                 <ShieldCheck className="w-5 h-5 text-[#F97316]" />
               </div>
               <span className="font-mono text-[11px] font-bold bg-orange-50 dark:bg-orange-500/15 text-[#EA580C] dark:text-[#FB923C] px-2.5 py-1 rounded-full">
-                Strict Isolation
+                {t("landing.cap2Tag")}
               </span>
             </div>
             <h3 className="text-lg font-extrabold text-[#132A2C] dark:text-white">
-              Automated Department Routing
+              {t("landing.cap2Title")}
             </h3>
             <p className="text-sm text-[#516B6E] dark:text-slate-400">
-              Every category routes on the backend to its exact department admin with ticket-ID search scoped strictly to their branch.
+              {t("landing.cap2Desc")}
             </p>
           </TiltedCard>
 
@@ -245,14 +215,14 @@ export function LandingPage() {
                 <Clock className="w-5 h-5 text-[#0F766E] dark:text-[#2ACBB6]" />
               </div>
               <span className="font-mono text-[11px] font-bold bg-[#E6FAF5] dark:bg-[#14B8A6]/15 text-[#0E5E58] dark:text-[#2ACBB6] px-2.5 py-1 rounded-full">
-                Auto Overdue
+                {t("landing.cap3Tag")}
               </span>
             </div>
             <h3 className="text-lg font-extrabold text-[#132A2C] dark:text-white">
-              Live SLA Countdowns &amp; Cron
+              {t("landing.cap3Title")}
             </h3>
             <p className="text-sm text-[#516B6E] dark:text-slate-400">
-              Real-time deadline countdowns, automated 15-minute overdue detection, and before/after photo resolution tracking.
+              {t("landing.cap3Desc")}
             </p>
           </TiltedCard>
 
@@ -262,14 +232,14 @@ export function LandingPage() {
                 <ShieldAlert className="w-5 h-5 text-[#F97316]" />
               </div>
               <span className="font-mono text-[11px] font-bold bg-orange-50 dark:bg-orange-500/15 text-[#EA580C] dark:text-[#FB923C] px-2.5 py-1 rounded-full">
-                Direct Oversight
+                {t("landing.cap4Tag")}
               </span>
             </div>
             <h3 className="text-lg font-extrabold text-[#132A2C] dark:text-white">
-              Super Admin Audit &amp; Escalation Box
+              {t("landing.cap4Title")}
             </h3>
             <p className="text-sm text-[#516B6E] dark:text-slate-400">
-              Super Admin inspects department work photos and remarks, and receives direct citizen complaints about department admins.
+              {t("landing.cap4Desc")}
             </p>
           </TiltedCard>
         </div>
@@ -281,10 +251,10 @@ export function LandingPage() {
           <div className="flex items-end justify-between gap-4">
             <div>
               <p className="font-mono text-xs font-bold tracking-widest uppercase text-[#2ACBB6]">
-                02 · DEPARTMENT SLA MATRIX
+                {t("landing.matrixEyebrow")}
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">
-                Every issue matched to its response team.
+                {t("landing.matrixTitle")}
               </h2>
             </div>
             <span className="font-mono text-xs text-teal-300/80">
@@ -309,7 +279,9 @@ export function LandingPage() {
                     <span className="font-mono text-xs font-bold text-[#2ACBB6]">{d.num}</span>
                     <span className="font-bold text-sm">{t(`categories.${d.name}`, d.name)}</span>
                   </div>
-                  <span className="font-mono text-[11px] text-[#FB923C]">{d.sla}</span>
+                  <span className="font-mono text-[11px] text-[#FB923C]">
+                    {t(`landing.deptSla.${d.name}`)}
+                  </span>
                 </button>
               ))}
             </div>
@@ -317,14 +289,18 @@ export function LandingPage() {
             <TiltedCard maxTilt={6} className="lg:col-span-7 bg-[#111E22] border border-white/10 rounded-3xl p-7 space-y-5">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-xs font-bold bg-[#14B8A6]/15 text-[#2ACBB6] px-3 py-1 rounded-full">
-                  {activeDept.badge}
+                  {t(`landing.deptBadge.${activeDept.name}`)}
                 </span>
-                <span className="font-mono text-xs font-bold text-[#FB923C]">{activeDept.sla}</span>
+                <span className="font-mono text-xs font-bold text-[#FB923C]">
+                  {t(`landing.deptSla.${activeDept.name}`)}
+                </span>
               </div>
               <h3 className="text-2xl font-extrabold">
                 {t(`categories.${activeDept.name}`, activeDept.name)}
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">{activeDept.desc}</p>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                {t(`landing.deptDesc.${activeDept.name}`)}
+              </p>
               <Link
                 to={reportTarget}
                 className="btn-tactile w-full inline-flex items-center justify-center gap-2 bg-[#F97316] hover:bg-[#EA580C] text-white font-bold py-3.5 rounded-full text-sm shadow-lg shadow-orange-500/20"
@@ -342,10 +318,10 @@ export function LandingPage() {
         <div className="flex items-center justify-between gap-4">
           <div>
             <p className="font-mono text-xs font-bold tracking-widest uppercase text-[#0F766E] dark:text-[#2ACBB6]">
-              03 · VOICES FROM THE FIELD
+              {t("landing.voicesEyebrow")}
             </p>
             <h2 className="text-2xl font-extrabold text-[#132A2C] dark:text-white mt-1">
-              Citizens &amp; Department Coordinators
+              {t("landing.voicesTitle")}
             </h2>
           </div>
           <div className="flex items-center gap-2">
@@ -386,22 +362,22 @@ export function LandingPage() {
       {/* FLOATING BOTTOM QUICK-JUMP DOCK */}
       <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 hidden sm:flex items-center gap-1.5 bg-white/90 dark:bg-[#111E22]/90 backdrop-blur-md border border-[#D9E4E4] dark:border-white/15 shadow-lg rounded-full px-2.5 py-1.5 text-xs font-semibold">
         <a href="#top" className="px-3 py-1.5 rounded-full bg-[#E6FAF5] dark:bg-[#14B8A6]/20 text-[#0F766E] dark:text-[#2ACBB6]">
-          Top
+          {t("landing.dockTop")}
         </a>
         <a href="#pillars" className="px-3 py-1.5 rounded-full text-[#516B6E] dark:text-slate-300 hover:text-[#0F766E]">
-          Pillars
+          {t("landing.dockPillars")}
         </a>
         <a href="#departments" className="px-3 py-1.5 rounded-full text-[#516B6E] dark:text-slate-300 hover:text-[#0F766E]">
-          Departments
+          {t("landing.dockDepts")}
         </a>
         <a href="#voices" className="px-3 py-1.5 rounded-full text-[#516B6E] dark:text-slate-300 hover:text-[#0F766E]">
-          Voices
+          {t("landing.dockVoices")}
         </a>
         <Link
           to={reportTarget}
           className="inline-flex items-center gap-1 bg-[#F97316] hover:bg-[#EA580C] text-white font-bold px-3.5 py-1.5 rounded-full"
         >
-          Report <ArrowUpRight className="w-3.5 h-3.5" />
+          {t("landing.dockReport")} <ArrowUpRight className="w-3.5 h-3.5" />
         </Link>
       </div>
     </div>

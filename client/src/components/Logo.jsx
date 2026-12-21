@@ -1,4 +1,7 @@
+import { useTranslation } from "react-i18next";
+
 export function CivicPulseLogo({ size = 36, subtitle = "", darkText = true }) {
+  const { t } = useTranslation();
   return (
     <div className="inline-flex items-center gap-2.5">
       <div
@@ -36,7 +39,7 @@ export function CivicPulseLogo({ size = 36, subtitle = "", darkText = true }) {
           CivicPulse
         </span>
         <span className="block text-[11px] font-semibold text-[#0F766E] dark:text-[#2ACBB6]">
-          {subtitle || "Smart Civic Portal"}
+          {subtitle || t("subtitle")}
         </span>
       </div>
     </div>
