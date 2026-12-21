@@ -188,48 +188,6 @@ export function LandingPage() {
         </div>
       </div>
 
-      {/* WHO WE ARE — FULL-BLEED DARK PARTICLE SHOWCASE */}
-      <section className="relative overflow-hidden bg-[#091315] text-white py-16 sm:py-24 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-widest uppercase text-slate-300">
-              <span className="w-2 h-2 rounded-full bg-[#2ACBB6]" />
-              <span className="w-2 h-2 rounded-full bg-[#F97316]" />
-              <span>CIVICPULSE · CIVIC NETWORK</span>
-            </div>
-
-            <p className="font-mono text-xs font-bold tracking-[0.22em] uppercase text-[#2ACBB6]">
-              WHO WE ARE
-            </p>
-
-            <h2 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.03]">
-              <span className="block text-white">Citizens first.</span>
-              <span className="block text-[#F97316]">Verified action.</span>
-            </h2>
-
-            <div className="h-[2px] w-full max-w-md bg-gradient-to-r from-[#F97316] via-[#2ACBB6] to-transparent" />
-
-            <p className="text-sm sm:text-base text-slate-300 max-w-md leading-relaxed">
-              Neighbors, civic teams, and department admins united on one transparent record—so every pinned issue gets resolved where it matters most.
-            </p>
-          </div>
-
-          <div className="lg:col-span-6 flex justify-center">
-            <TiltedCard maxTilt={7} className="w-full max-w-[460px] bg-transparent">
-              <img
-                src="/civic-hero.jpg"
-                alt="CivicPulse community unity and civic sense illustration"
-                className="w-full aspect-square object-contain mix-blend-lighten select-none"
-                style={{
-                  maskImage: "radial-gradient(circle at center, black 62%, transparent 96%)",
-                  WebkitMaskImage: "radial-gradient(circle at center, black 62%, transparent 96%)",
-                }}
-              />
-            </TiltedCard>
-          </div>
-        </div>
-      </section>
-
       {/* SECTION 01: CORE CAPABILITIES */}
       <section id="pillars" className="max-w-7xl mx-auto px-4 sm:px-6 py-16 space-y-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
