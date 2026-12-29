@@ -5,6 +5,7 @@ const { connectMongo, isMongoEnabled } = require("./mongo");
 const { markOverdueComplaints, startSlaCron } = require("./services/slaCron");
 
 const PORT = Number(process.env.PORT || 5000);
+const HOST = "0.0.0.0";
 
 async function bootstrap() {
   if (isMongoEnabled()) {
@@ -14,11 +15,17 @@ async function bootstrap() {
     await getDb();
     console.log("CivicPulse connected to SQLite (set MONGODB_URI in .env to use MongoDB Atlas).");
   }
+
   await markOverdueComplaints();
   startSlaCron();
-  app.listen(PORT, () => {
-    console.log(`CivicPulse server running on http://localhost:${PORT}`);
+
+  const server = app.listen(PORT, HOST, () => {
+    console.log(`CivicPulse server running on http://${HOST}:${PORT}`);
   });
+
+  // Render 502 Bad Gateway prevention for Node.js reverse proxy keep-alive
+  server.keepAliveTimeout = 120000;
+  server.headersTimeout = 120000;
 }
 
 bootstrap().catch((err) => {
