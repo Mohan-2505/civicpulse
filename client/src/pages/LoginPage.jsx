@@ -177,7 +177,17 @@ export function LoginPage({ isAdminLogin = false }) {
             ) : (
               <button
                 type="button"
-                onClick={() => setError(t("auth.googleNotConfigured"))}
+                onClick={async () => {
+                  setError("");
+                  try {
+                    const res = await apiRequest("/api/auth/google-config");
+                    if (res.clientId) {
+                      setGoogleClientId(res.clientId);
+                      return;
+                    }
+                  } catch {}
+                  setError(t("auth.googleNotConfigured"));
+                }}
                 className="w-full inline-flex items-center justify-center gap-2.5 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold py-2.5 rounded-xl text-sm transition"
               >
                 <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
